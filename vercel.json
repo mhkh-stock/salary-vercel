@@ -1,0 +1,52 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "functions": {
+  "api/index.mjs": {
+   "maxDuration": 60
+  }
+ },
+ "headers": [
+  {
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ],
+   "source": "/(.*)"
+  }
+ ],
+ "regions": [
+  "sin1"
+ ],
+ "rewrites": [
+  {
+   "destination": "/api/health",
+   "source": "/health"
+  },
+  {
+   "destination": "/admin.html",
+   "source": "/admin"
+  },
+  {
+   "destination": "/favicon.svg",
+   "source": "/favicon.ico"
+  },
+  {
+   "destination": "/index.html",
+   "source": "/((?!api(?:/|$)|health$).*)"
+  },
+  {
+   "destination": "/api/index",
+   "source": "/api/(.*)"
+  }
+ ]
+}
